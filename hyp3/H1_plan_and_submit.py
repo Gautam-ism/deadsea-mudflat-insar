@@ -15,6 +15,8 @@ Options worth knowing
                 coherence-decay curve to Dr. Nof's 44-day TerraSAR-X pair (about twice as many jobs).
   --looks 5x1   20 m pixels (finest). The polygon is ~1.3 km N-S, so 20 m gives ~65 pixels across it.
   --multi       force a multi-burst job (only if no single burst contains the whole polygon).
+  --pairs-file  CSV with date1,date2 columns (e.g. pairs/A087_pairs.csv): order EXACTLY these date pairs
+                instead of every pair up to --max-dt. Use it with --track to reproduce the published run.
 
 Water mask is deliberately OFF: a shoreline mask can be older than the current shoreline and would
 blank out the very mudflats we want to study.
@@ -41,7 +43,11 @@ p.add_argument("--track", default=None, help="e.g. A087 or D021 (required with -
 p.add_argument("--project", default="deadsea_mud", help="prefix of the HyP3 job name")
 p.add_argument("--multi", action="store_true", help="use all bursts touching the AOI (multi-burst job)")
 p.add_argument("--submit", action="store_true", help="actually submit to HyP3 (uses credits)")
+p.add_argument("--pairs-file", default=None,
+               help="CSV with date1,date2 (YYYY-MM-DD): order exactly these pairs (needs --track)")
 a = p.parse_args()
+if a.pairs_file and not a.track:
+    sys.exit("--pairs-file needs --track (one pair list per track)")
 
 aoi = shp_wkt.loads(open(a.aoi).read().strip())
 os.makedirs("search", exist_ok=True)
@@ -100,18 +106,28 @@ def plan_track(trk):
     by_date = sub.groupby("date")
     acq = {dte: sorted(g.granule) for dte, g in by_date if g.full_burst_id.nunique() == len(ids)}
     dates = sorted(acq)
+    wanted = None
+    if a.pairs_file:   # reproduce a published network exactly (v2.2)
+        pf = pd.read_csv(a.pairs_file, dtype=str)
+        wanted = set(zip(pf.date1.str[:10], pf.date2.str[:10]))
+        missing = sorted(w for w in wanted if w[0] not in acq or w[1] not in acq)
+        if missing:
+            print(f"  WARNING: {len(missing)} of {len(wanted)} listed pairs have a date with no burst in "
+                  f"this search (first: {missing[0]}); check --start/--end and the archive")
     pairs = []
     for i, d1 in enumerate(dates):
         for d2 in dates[i + 1:]:
             dt = (pd.Timestamp(d2) - pd.Timestamp(d1)).days
-            if 0 < dt <= a.max_dt:
+            keep = (d1, d2) in wanted if wanted is not None else 0 < dt <= a.max_dt
+            if keep:
                 pairs.append(dict(date1=d1, date2=d2, dt_days=dt,
                                   reference=";".join(acq[d1]), secondary=";".join(acq[d2])))
     pairs = pd.DataFrame(pairs)
     gaps = pd.Series(pd.to_datetime(dates)).diff().dt.days.dropna().value_counts().sort_index()
     print(f"  {len(dates)} dates {dates[0]} -> {dates[-1]}; revisit counts (days:n): {gaps.to_dict()}")
     if len(pairs):
-        print(f"  {len(pairs)} pairs with dt <= {a.max_dt} d; dt counts: {pairs.dt_days.value_counts().sort_index().to_dict()}")
+        src = f"listed in {a.pairs_file}" if wanted is not None else f"with dt <= {a.max_dt} d"
+        print(f"  {len(pairs)} pairs {src}; dt counts: {pairs.dt_days.value_counts().sort_index().to_dict()}")
     credits = len(pairs) * (1 if len(ids) == 1 else {"20x4": 1, "10x2": 1, "5x1": 5}[a.looks])
     print(f"  approx. credit cost: {credits} (free allowance: 8,000 per month)")
     pairs.to_csv(f"search/hyp3_pairs_{trk}.csv", index=False)

@@ -71,7 +71,8 @@ case "$MODE" in
     else
       echo ">>> WARNING: the v1 files listed above changed or are missing"; bad=1
     fi
-    new=$(comm -13 <(cut -c67- "$SUMS" | sort) <(find "${paths[@]}" -type f | sort))
+    # byte order for both lists (v2.1.1: the locale's sort order made comm warn "not in sorted order")
+    new=$(LC_ALL=C comm -13 <(cut -c67- "$SUMS" | LC_ALL=C sort) <(find "${paths[@]}" -type f | LC_ALL=C sort))
     if [ -n "$new" ]; then echo ">>> WARNING: new files appeared in v1 folders:"; echo "$new" | sed 's/^/      /'; bad=1; fi
     is_locked && echo ">>> v1 folders are read-only" || echo ">>> note: v1 folders are writable (run 'lock' to protect them)"
     exit $bad

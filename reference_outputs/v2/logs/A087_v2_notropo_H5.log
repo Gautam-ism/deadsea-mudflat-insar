@@ -1,0 +1,209 @@
+>>> time series file: timeseries_ramp_demErr.h5
+read temporal/spatial baseline info from file: inputs/ifgramStack.h5
+open ifgramStack file: ifgramStack.h5
+['coherenceSpatialAvg.txt'] exists and is newer than ['waterMask.h5'] --> skip.
+coherenceSpatialAvg.txt already exists, read it directly
+number of acquisitions: 30
+number of interferograms: 204
+shift all perp baseline by 45.32792663574219 to zero mean for plotting
+--------------------------------------------------
+number of interferograms marked as drop: 48
+number of interferograms marked as keep: 156
+number of acquisitions marked as drop: 6
+['20251106', '20251112', '20251118', '20251124', '20251130', '20251206']
+max coherence of excluded interferograms: 0.915
+save figure to pbaseHistory.pdf
+save figure to coherenceHistory.pdf
+save figure to coherenceMatrix.pdf
+max perpendicular baseline: 241.34 m
+max temporal      baseline: 48.0 days
+showing coherence
+data range: [0.3506, 0.9428]
+display range: (0.2, 1.0)
+save figure to network.pdf
+run view.py in MintPy version 1.6.4, date 2026-07-25
+input file is coherence file: $HOME/deadsea_insar/mintpy_hyp3/A087_v2_notropo/avgSpatialCoh.h5 in float32 format
+file size in y/x: (311, 453)
+num of datasets in file avgSpatialCoh.h5: 1
+datasets to exclude (0):
+[]
+datasets to display (1):
+['coherence']
+data   coverage in y/x: (0, 0, 453, 311)
+subset coverage in y/x: (0, 0, 453, 311)
+data   coverage in lat/lon: (735560.0, 3520300.0, 744620.0, 3514080.0)
+subset coverage in lat/lon: (735560.0, 3520300.0, 744620.0, 3514080.0)
+------------------------------------------------------------------------
+colormap: gray
+figure title: avgSpatialCoh
+figure size : [10.0, 5.5]
+reading data ...
+masking pixels with NO_DATA_VALUE of 0.0
+data    range: [0.0034242778, 0.97939014] 1
+display range: [0.0, 1.0] 1
+display data in transparency: 1.0
+plot in geo-coordinate
+plotting data as image via matplotlib.pyplot.imshow ...
+plot scale bar: [0.2, 0.2, 0.1]
+plot reference point
+save figure to $HOME/deadsea_insar/results/A087_v2_notropo/avgSpatialCoh.png with dpi=300
+run view.py in MintPy version 1.6.4, date 2026-07-25
+input file is temporalCoherence file: $HOME/deadsea_insar/mintpy_hyp3/A087_v2_notropo/temporalCoherence.h5 in float32 format
+file size in y/x: (311, 453)
+num of datasets in file temporalCoherence.h5: 1
+datasets to exclude (0):
+[]
+datasets to display (1):
+['temporalCoherence']
+data   coverage in y/x: (0, 0, 453, 311)
+subset coverage in y/x: (0, 0, 453, 311)
+data   coverage in lat/lon: (735560.0, 3520300.0, 744620.0, 3514080.0)
+subset coverage in lat/lon: (735560.0, 3520300.0, 744620.0, 3514080.0)
+------------------------------------------------------------------------
+colormap: gray
+figure title: temporalCoherence
+figure size : [10.0, 5.5]
+reading data ...
+masking pixels with NO_DATA_VALUE of 0.0
+data    range: [0.05569418, 1.0] 1
+display range: [0.0, 1.0] 1
+display data in transparency: 1.0
+plot in geo-coordinate
+plotting data as image via matplotlib.pyplot.imshow ...
+plot scale bar: [0.2, 0.2, 0.1]
+plot reference point
+save figure to $HOME/deadsea_insar/results/A087_v2_notropo/temporalCoherence.png with dpi=300
+run view.py in MintPy version 1.6.4, date 2026-07-25
+input file is velocity file: $HOME/deadsea_insar/mintpy_hyp3/A087_v2_notropo/velocity.h5 in float32 format
+file size in y/x: (311, 453)
+input dataset: "['velocity']"
+turning glob search OFF for velocity file
+num of datasets in file velocity.h5: 5
+datasets to exclude (0):
+[]
+datasets to display (1):
+['velocity']
+data   coverage in y/x: (0, 0, 453, 311)
+subset coverage in y/x: (0, 0, 453, 311)
+data   coverage in lat/lon: (735560.0, 3520300.0, 744620.0, 3514080.0)
+subset coverage in lat/lon: (735560.0, 3520300.0, 744620.0, 3514080.0)
+------------------------------------------------------------------------
+colormap: jet
+figure title: velocity
+figure size : [10.0, 5.5]
+read mask from file: maskTempCoh.h5
+reading data ...
+masking data
+masking pixels with NO_DATA_VALUE of 0.0
+data    range: [-111.88825, 68.781235] mm/year
+display range: [-50.0, 50.0] mm/year
+display data in transparency: 1.0
+plot in geo-coordinate
+plotting data as image via matplotlib.pyplot.imshow ...
+plot scale bar: [0.2, 0.2, 0.1]
+plot reference point
+save figure to $HOME/deadsea_insar/results/A087_v2_notropo/velocity_masked.png with dpi=300
+run view.py in MintPy version 1.6.4, date 2026-07-25
+input file is velocity file: $HOME/deadsea_insar/mintpy_hyp3/A087_v2_notropo/velocity.h5 in float32 format
+file size in y/x: (311, 453)
+input dataset: "['velocity']"
+turning glob search OFF for velocity file
+num of datasets in file velocity.h5: 5
+datasets to exclude (0):
+[]
+datasets to display (1):
+['velocity']
+data   coverage in y/x: (0, 0, 453, 311)
+subset coverage in y/x: (0, 0, 453, 311)
+data   coverage in lat/lon: (735560.0, 3520300.0, 744620.0, 3514080.0)
+subset coverage in lat/lon: (735560.0, 3520300.0, 744620.0, 3514080.0)
+------------------------------------------------------------------------
+colormap: jet
+figure title: velocity
+figure size : [10.0, 5.5]
+read mask from file: maskTempCoh.h5
+reading data ...
+masking data
+masking pixels with NO_DATA_VALUE of 0.0
+data    range: [-111.88825, 68.781235] mm/year
+display range: [-50.0, 50.0] mm/year
+display data in transparency: 1.0
+plot in geo-coordinate
+plotting data as image via matplotlib.pyplot.imshow ...
+plot scale bar: [0.2, 0.2, 0.1]
+plot reference point
+save figure to $HOME/deadsea_insar/results/A087_v2_notropo/velocity_unmasked.png with dpi=300
+run view.py in MintPy version 1.6.4, date 2026-07-25
+input file is timeseries file: $HOME/deadsea_insar/mintpy_hyp3/A087_v2_notropo/timeseries_ramp_demErr.h5 in float32 format
+file size in y/x: (311, 453)
+num of datasets in file timeseries_ramp_demErr.h5: 24
+datasets to exclude (0):
+[]
+datasets to display (24):
+['timeseries-20251212', 'timeseries-20251218', 'timeseries-20251224', 'timeseries-20251230', 'timeseries-20260105', 'timeseries-20260111', 'timeseries-20260117', 'timeseries-20260123', 'timeseries-20260129', 'timeseries-20260204', 'timeseries-20260210', 'timeseries-20260216', 'timeseries-20260222', 'timeseries-20260228', 'timeseries-20260306', 'timeseries-20260312', 'timeseries-20260318', 'timeseries-20260324', 'timeseries-20260330', 'timeseries-20260405', 'timeseries-20260411', 'timeseries-20260417', 'timeseries-20260423', 'timeseries-20260429']
+data   coverage in y/x: (0, 0, 453, 311)
+subset coverage in y/x: (0, 0, 453, 311)
+data   coverage in lat/lon: (735560.0, 3520300.0, 744620.0, 3514080.0)
+subset coverage in lat/lon: (735560.0, 3520300.0, 744620.0, 3514080.0)
+------------------------------------------------------------------------
+colormap: jet
+figure title: timeseries_ramp_demErr
+figure size : [15.00, 8.00]
+dataset number: 24
+row     number: 4
+column  number: 6
+figure  number: 1
+read mask from file: maskTempCoh.h5
+----------------------------------------
+Figure 1 - $HOME/deadsea_insar/results/A087_v2_notropo/timeseries_all_dates.png
+reading data as a 3D matrix ...
+data    range: [-4.1658463, 4.5260243] cm
+display range: [-4.1658463, 4.5260243] cm
+masking data
+plotting ...
+[=>                       4%                       ] timeseries-20251212    0s /     0s[===>                     8%                       ] timeseries-20251218    0s /     0s[=====>                  12%                       ] timeseries-20251224    0s /     0s[=======>                17%                       ] timeseries-20251230    0s /     0s[=========>              21%                       ] timeseries-20260105    0s /     0s[===========>            25%                       ] timeseries-20260111    0s /     0s[=============>          29%                       ] timeseries-20260117    0s /     0s[===============>        33%                       ] timeseries-20260123    0s /     0s[==================>     38%                       ] timeseries-20260129    0s /     0s[====================>   42%                       ] timeseries-20260204    0s /     0s[======================> 46%                       ] timeseries-20260210    0s /     0s[======================= 50%                       ] timeseries-20260216    0s /     0s[======================= 54%                       ] timeseries-20260222    0s /     0s[======================= 58% >                     ] timeseries-20260228    0s /     0s[======================= 62% ==>                   ] timeseries-20260306    0s /     0s[======================= 67% =====>                ] timeseries-20260312    0s /     0s[======================= 71% =======>              ] timeseries-20260318    0s /     0s[======================= 75% =========>            ] timeseries-20260324    0s /     0s[======================= 79% ===========>          ] timeseries-20260330    0s /     0s[======================= 83% =============>        ] timeseries-20260405    0s /     0s[======================= 88% ===============>      ] timeseries-20260411    0s /     0s[======================= 92% =================>    ] timeseries-20260417    0s /     0s[======================= 96% ===================>  ] timeseries-20260423    0s /     0s[==================================================] timeseries-20260429 
+data    range: [-3.2158964, 4.5260243] cm
+display range: [-2.744897, 4.1916637] cm
+show colorbar
+save figure to $HOME/deadsea_insar/results/A087_v2_notropo/timeseries_all_dates.png with dpi=300
+read velocity from file: velocity.h5
+initiate GDAL driver: GeoTIFF
+create raster band:
+  raster row / column number: 311, 453
+  raster data type: 6 (float32)
+set transform info: (735560.0, 20.0, 0, 3520300.0, 0, -20.0)
+set projection as: EPSG 32636
+write data to raster band
+finished writing to $HOME/deadsea_insar/results/A087_v2_notropo/velocity_A087_v2_notropo.tif
+read data from file: temporalCoherence.h5
+initiate GDAL driver: GeoTIFF
+create raster band:
+  raster row / column number: 311, 453
+  raster data type: 6 (float32)
+set transform info: (735560.0, 20.0, 0, 3520300.0, 0, -20.0)
+set projection as: EPSG 32636
+write data to raster band
+finished writing to $HOME/deadsea_insar/results/A087_v2_notropo/temporalCoherence_A087_v2_notropo.tif
+read data from file: maskTempCoh.h5
+convert data from boolean to uint8, as GDAL does not support boolean
+initiate GDAL driver: GeoTIFF
+create raster band:
+  raster row / column number: 311, 453
+  raster data type: 1 (uint8)
+set transform info: (735560.0, 20.0, 0, 3520300.0, 0, -20.0)
+set projection as: EPSG 32636
+write data to raster band
+finished writing to $HOME/deadsea_insar/results/A087_v2_notropo/maskTempCoh_A087_v2_notropo.tif
+read velocityStd from file: velocity.h5
+initiate GDAL driver: GeoTIFF
+create raster band:
+  raster row / column number: 311, 453
+  raster data type: 6 (float32)
+set transform info: (735560.0, 20.0, 0, 3520300.0, 0, -20.0)
+set projection as: EPSG 32636
+write data to raster band
+finished writing to $HOME/deadsea_insar/results/A087_v2_notropo/velocityStd_A087_v2_notropo.tif
+>>> Figures + GeoTIFFs in $HOME/deadsea_insar/results/A087_v2_notropo
+>>> Interactive time series (click slide vs stable pixels):
+    cd mintpy_hyp3/A087_v2_notropo && tsview.py timeseries_ramp_demErr.h5 -m maskTempCoh.h5
+>>> Save one point:  tsview.py timeseries_ramp_demErr.h5 --lalo 31.760 35.535 --ref-lalo <stable lat> <stable lon> --save --nodisplay

@@ -1,0 +1,29 @@
+re-referenced to area 31.776:31.784,35.515:35.528: removed -0.5 (A087_v2_dt12) and +9.0 (D021_v2_dt12) mm/yr LOS, 2739 pixels
+
+North shore - slide polygon (shore faces south)
+  vertical (+ up)      band    0-200 m: local contrast  -17.2 mm/yr [90%: -25.6, -12.6] over 9 segments | polygon-wide  -21.3 | band  -21.1, inland    0.2
+  vertical (+ up)      band_v1 40-200 m: local contrast  -20.2 mm/yr [90%: -25.1, -13.8] over 9 segments | polygon-wide  -22.8 | band  -22.6, inland    0.2
+  east-west (+ east)   band    0-200 m: local contrast  -16.0 mm/yr [90%: -29.0, -9.6] over 9 segments | polygon-wide  -16.4 | band   -9.7, inland    6.7
+  east-west (+ east)   band_v1 40-200 m: local contrast  -15.6 mm/yr [90%: -29.6, -9.2] over 9 segments | polygon-wide  -16.5 | band   -9.8, inland    6.7
+  LOS A087_v2_dt12     band    0-200 m: local contrast   -2.2 mm/yr [90%: -4.0, 10.1] over 9 segments | polygon-wide   -2.8 | band   -6.2, inland   -3.3
+  LOS A087_v2_dt12     band_v1 40-200 m: local contrast   -2.3 mm/yr [90%: -5.6, 8.6] over 9 segments | polygon-wide   -3.7 | band   -7.1, inland   -3.3
+  LOS D021_v2_dt12     band    0-200 m: local contrast  -24.2 mm/yr [90%: -34.3, -17.6] over 9 segments | polygon-wide  -26.4 | band  -22.9, inland    3.5
+  LOS D021_v2_dt12     band_v1 40-200 m: local contrast  -24.2 mm/yr [90%: -34.4, -19.3] over 9 segments | polygon-wide  -27.8 | band  -24.3, inland    3.5
+  vertical in the first 0-40 m:   -3.1 mm/yr (n=238); mixed land/water pixels at the edge, read with care
+  A087_v2_dt12: velocity std band 7.1 / inland 6.6 mm/yr
+  D021_v2_dt12: velocity std band 4.8 / inland 4.3 mm/yr
+
+West shore, west of 35.51 E (shore faces east)
+  vertical (+ up)      band    0-200 m: local contrast  -26.6 mm/yr [90%: -35.0, -14.4] over 6 segments | polygon-wide  -30.2 | band  -26.1, inland    4.0
+  vertical (+ up)      band_v1 40-200 m: local contrast  -26.4 mm/yr [90%: -35.7, -14.2] over 6 segments | polygon-wide  -30.4 | band  -26.3, inland    4.0
+  east-west (+ east)   band    0-200 m: local contrast   19.8 mm/yr [90%: 4.3, 36.2] over 6 segments | polygon-wide   25.1 | band   35.6, inland   10.5
+  east-west (+ east)   band_v1 40-200 m: local contrast   21.9 mm/yr [90%: 5.3, 37.6] over 6 segments | polygon-wide   26.1 | band   36.6, inland   10.5
+  LOS A087_v2_dt12     band    0-200 m: local contrast  -30.8 mm/yr [90%: -43.3, -12.3] over 6 segments | polygon-wide  -36.3 | band  -39.3, inland   -3.1
+  LOS A087_v2_dt12     band_v1 40-200 m: local contrast  -31.7 mm/yr [90%: -45.5, -11.7] over 6 segments | polygon-wide  -39.7 | band  -42.8, inland   -3.1
+  LOS D021_v2_dt12     band    0-200 m: local contrast   -6.9 mm/yr [90%: -10.2, -1.8] over 6 segments | polygon-wide   -7.5 | band    2.6, inland   10.1
+  LOS D021_v2_dt12     band_v1 40-200 m: local contrast   -7.5 mm/yr [90%: -9.9, -1.4] over 6 segments | polygon-wide   -6.9 | band    3.2, inland   10.1
+  vertical in the first 0-40 m:  -24.9 mm/yr (n=139); mixed land/water pixels at the edge, read with care
+  A087_v2_dt12: velocity std band 7.2 / inland 6.5 mm/yr
+  D021_v2_dt12: velocity std band 5.6 / inland 4.8 mm/yr
+
+saved results/v2/profiles/shoreline_profiles_net_dt12.png, .csv and shoreline_segments_net_dt12.csv

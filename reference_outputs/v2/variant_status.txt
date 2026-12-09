@@ -1,0 +1,7 @@
+A087_v2 OK
+D021_v2 OK
+A087_v2_notropo OK
+D021_v2_notropo OK
+A087_v2_dt12 OK
+D021_v2_dt12 OK
+A087_v2_dt24 OK

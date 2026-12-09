@@ -1,0 +1,22 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install the light test dependencies
+        run: pip install numpy scipy pandas matplotlib h5py pyproj pytest
+      - name: Every Python script compiles
+        run: python -m py_compile hyp3/*.py scripts/*.py tools/*.py
+      - name: Every shell script parses
+        run: for f in hyp3/*.sh scripts/*.sh; do bash -n "$f" || exit 1; done
+      - name: Tests (helpers, geometry, pinned pairs, headline numbers)
+        run: python -m pytest -q tests

@@ -1,0 +1,29 @@
+>>> copied $HOME/deadsea_insar/mintpy_hyp3/A087/inputs -> $HOME/deadsea_insar/mintpy_hyp3/A087_v2_dt24/inputs (352M)
+create HDF5 file: $HOME/deadsea_insar/mintpy_hyp3/A087_v2_dt24/rampMask.h5 with w mode
+create dataset /mask of bool       in size of (311, 453)           with compression=None
+finished writing to $HOME/deadsea_insar/mintpy_hyp3/A087_v2_dt24/rampMask.h5
+>>> rampMask.h5: 30% of pixels (land >= 800 m from water, west of 35.555 E)
+>>> dates used: 20251212 to end, span 138 days
+>>> < 330 days: no seasonal terms; the velocity is a rate for this window, not an annual rate
+>>> template $HOME/deadsea_insar/mintpy_hyp3/A087_v2_dt24/DeadSeaMudHyP3A087_v2_dt24.txt:
+mintpy.reference.lalo = 31.7780, 35.5240
+mintpy.unwrapError.method = bridging+phase_closure
+mintpy.troposphericDelay.method = height_correlation
+mintpy.deramp = linear
+mintpy.timeFunc.polynomial = 1
+mintpy.network.startDate = 20251212
+mintpy.network.tempBaseMax = 24
+mintpy.deramp.maskFile = rampMask.h5
+mintpy.timeFunc.uncertaintyQuantification = residue
+mintpy.timeFunc.bootstrapCount = 400
+mintpy.timeFunc.periodic = no
+>>> MintPy finished: $HOME/deadsea_insar/mintpy_hyp3/A087_v2_dt24
+input reference point in y/x: (84, 172)
+number of reliable pixels: 83985
+tropospheric delay correction with height-correlation approach
+Empirical tropospheric delay correction based on phase/elevation ratio (Doin et al., 2009)
+estimate the stratified tropospheric delay
+******************** step - deramp ********************
+add/update mintpy.deramp = linear
+add/update mintpy.deramp.maskFile = rampMask.h5
+>>> next: bash hyp3/H5_figures.sh A087_v2_dt24

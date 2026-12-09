@@ -1,0 +1,98 @@
+[
+ {
+  "name": "S1",
+  "lat": 31.771089525501473,
+  "lon": 35.548275104272676,
+  "coherence": 0.8353572885990136,
+  "km_from_water": 1.62,
+  "box": "31.7691:31.7731,35.5463:35.5503",
+  "unlinked_pairs_all": 1,
+  "n_pairs_all": 204,
+  "unlinked_pairs_after": 0,
+  "n_pairs_after": 156
+ },
+ {
+  "name": "S2",
+  "lat": 31.764111662111233,
+  "lon": 35.49995080581023,
+  "coherence": 0.8153649349212646,
+  "km_from_water": 0.8049844718999243,
+  "box": "31.7621:31.7661,35.4980:35.5020",
+  "unlinked_pairs_all": 0,
+  "n_pairs_all": 204,
+  "unlinked_pairs_after": 0,
+  "n_pairs_after": 156
+ },
+ {
+  "name": "S3",
+  "lat": 31.771253455234206,
+  "lon": 35.51281057901774,
+  "coherence": 0.8119218080043794,
+  "km_from_water": 1.16619037896906,
+  "box": "31.7693:31.7733,35.5108:35.5148",
+  "unlinked_pairs_all": 30,
+  "n_pairs_all": 204,
+  "unlinked_pairs_after": 0,
+  "n_pairs_after": 156
+ },
+ {
+  "name": "S4",
+  "lat": 31.774192954045702,
+  "lon": 35.537381429361545,
+  "coherence": 0.8040611889362337,
+  "km_from_water": 1.444714504668656,
+  "box": "31.7722:31.7762,35.5354:35.5394",
+  "unlinked_pairs_all": 2,
+  "n_pairs_all": 204,
+  "unlinked_pairs_after": 0,
+  "n_pairs_after": 156
+ },
+ {
+  "name": "S5",
+  "lat": 31.78646946221473,
+  "lon": 35.55482072467638,
+  "coherence": 0.7881628379821777,
+  "km_from_water": 3.352014319778482,
+  "box": "31.7845:31.7885,35.5528:35.5568",
+  "unlinked_pairs_all": 5,
+  "n_pairs_all": 204,
+  "unlinked_pairs_after": 0,
+  "n_pairs_after": 156
+ },
+ {
+  "name": "S6",
+  "lat": 31.779301591772278,
+  "lon": 35.48874656117541,
+  "coherence": 0.7289303100109101,
+  "km_from_water": 2.7176460402340847,
+  "box": "31.7773:31.7813,35.4867:35.4907",
+  "unlinked_pairs_all": 2,
+  "n_pairs_all": 204,
+  "unlinked_pairs_after": 0,
+  "n_pairs_after": 156
+ },
+ {
+  "name": "S7",
+  "lat": 31.748773719342374,
+  "lon": 35.49109528650998,
+  "coherence": 0.6399492483139035,
+  "km_from_water": 0.8409518416651456,
+  "box": "31.7468:31.7508,35.4891:35.4931",
+  "unlinked_pairs_all": 12,
+  "n_pairs_all": 204,
+  "unlinked_pairs_after": 0,
+  "n_pairs_after": 156
+ },
+ {
+  "name": "S8",
+  "lat": 31.773866231351075,
+  "lon": 35.5266048249267,
+  "coherence": 0.5640213036537173,
+  "km_from_water": 1.367040599250805,
+  "box": "31.7719:31.7759,35.5246:35.5286",
+  "unlinked_pairs_all": 21,
+  "n_pairs_all": 204,
+  "unlinked_pairs_after": 0,
+  "n_pairs_after": 156
+ }
+]

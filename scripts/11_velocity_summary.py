@@ -127,7 +127,11 @@ ax.legend(loc="upper right", fontsize=8)
 fig.tight_layout(); fig.savefig(f"{out}/velocity_map_polygon.png", dpi=200); plt.close(fig)
 
 # ---------- time series: slide vs stable ----------
-ts_file = f"{m}/timeseries_demErr.h5" if os.path.exists(f"{m}/timeseries_demErr.h5") else f"{m}/timeseries.h5"
+# v2.1: the final corrected file is timeseries_demErr.h5 in v1 but e.g. timeseries_tropHgt_ramp_demErr.h5 in v2
+import glob  # noqa: E402
+_ts = sorted(glob.glob(f"{m}/timeseries*_demErr.h5"), key=os.path.getmtime)
+ts_file = _ts[-1] if _ts else f"{m}/timeseries.h5"
+print(f"   time series file: {os.path.basename(ts_file)}")
 with h5py.File(ts_file, "r") as f:
     dates = pd.to_datetime([d.decode() if isinstance(d, bytes) else str(d) for d in f["date"][:]])
     ts = f["timeseries"][:] * 1000.0                         # mm

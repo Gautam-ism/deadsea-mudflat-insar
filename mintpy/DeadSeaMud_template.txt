@@ -1,0 +1,54 @@
+## =====================================================================
+## MintPy template - northern Dead Sea mudflat slide (Sentinel-1, ISCE2 topsStack)
+## Copy into processing/<TRK>/mintpy/  and rename e.g. DeadSeaMudSenA087.txt
+## Run from that folder:   smallbaselineApp.py DeadSeaMudSenA087.txt
+## =====================================================================
+
+########## 1. load_data  (paths relative to processing/<TRK>/mintpy/)
+mintpy.load.processor       = isce
+mintpy.load.metaFile        = ../reference/IW*.xml
+mintpy.load.baselineDir     = ../baselines
+mintpy.load.unwFile         = ../merged/interferograms/*/filt_*.unw
+mintpy.load.corFile         = ../merged/interferograms/*/filt_*.cor
+mintpy.load.connCompFile    = ../merged/interferograms/*/filt_*.unw.conncomp
+mintpy.load.demFile         = ../merged/geom_reference/hgt.rdr
+mintpy.load.lookupYFile     = ../merged/geom_reference/lat.rdr
+mintpy.load.lookupXFile     = ../merged/geom_reference/lon.rdr
+mintpy.load.incAngleFile    = ../merged/geom_reference/los.rdr
+mintpy.load.azAngleFile     = ../merged/geom_reference/los.rdr
+mintpy.load.shadowMaskFile  = ../merged/geom_reference/shadowMask.rdr
+mintpy.load.waterMaskFile   = no
+
+## crop to AOI + stable margin (same as aoi/extents.txt MINTPY_SUBSET_LALO)
+mintpy.subset.lalo          = 31.738:31.792,35.488:35.582
+
+########## 2. network: drop decorrelated pairs, judged ONLY inside the slide polygon area
+mintpy.network.coherenceBased = yes
+mintpy.network.minCoherence   = 0.35
+mintpy.network.aoiLALO        = 31.754:31.766,35.511:35.560
+mintpy.network.keepMinSpanTree = yes
+
+########## 3. reference point: STABLE + COHERENT ground (set after first run; 'auto' for the first try)
+mintpy.reference.lalo       = auto
+mintpy.reference.minCoherence = 0.85
+
+########## 4. corrections
+mintpy.unwrapError.method   = no          ## second run: try  bridging
+mintpy.troposphericDelay.method = no      ## small area + local reference; optional: pyaps (needs ERA5/CDS account)
+mintpy.deramp               = no
+mintpy.topographicResidual  = yes         ## IMPORTANT: Copernicus DEM pre-dates shoreline retreat
+mintpy.topographicResidual.polyOrder = 1
+
+########## 5. inversion + masks
+mintpy.networkInversion.weightFunc = var
+mintpy.networkInversion.minTempCoh = 0.6
+mintpy.networkInversion.maskDataset = coherence
+mintpy.networkInversion.maskThreshold = 0.3
+
+########## 6. velocity + geocode + outputs
+mintpy.timeFunc.polynomial  = 1
+mintpy.geocode              = yes
+mintpy.geocode.laloStep     = 0.0002,0.0002      ## ~20 m
+mintpy.save.kmz             = yes
+mintpy.save.hdfEos5         = no
+mintpy.plot                 = yes

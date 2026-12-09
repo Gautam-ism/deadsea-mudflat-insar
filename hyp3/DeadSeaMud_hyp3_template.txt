@@ -1,0 +1,44 @@
+## =====================================================================
+## MintPy template - northern Dead Sea mudflat slide, ASF HyP3 burst InSAR (ISCE2) products
+## Do not edit __DATA__ by hand: H4_run_mintpy.sh copies this file and fills in the path.
+## =====================================================================
+
+########## 1. load_data  (HyP3 GeoTIFFs, already geocoded to UTM, cut by H3_clip_to_aoi.py)
+mintpy.load.processor      = hyp3
+mintpy.load.unwFile        = __DATA__/*/*_unw_phase_clipped.tif
+mintpy.load.corFile        = __DATA__/*/*_corr_clipped.tif
+mintpy.load.connCompFile   = __DATA__/*/*_conncomp_clipped.tif
+mintpy.load.demFile        = __DATA__/*/*_dem_clipped.tif
+mintpy.load.incAngleFile   = __DATA__/*/*_lv_theta_clipped.tif
+mintpy.load.azAngleFile    = __DATA__/*/*_lv_phi_clipped.tif
+mintpy.load.waterMaskFile  = no      ## the product water mask may be older than today's shoreline
+
+########## 2. network: drop decorrelated pairs, judged inside the slide polygon only
+mintpy.network.coherenceBased  = yes
+mintpy.network.minCoherence    = 0.3
+mintpy.network.aoiLALO         = 31.754:31.766,35.511:35.560
+mintpy.network.keepMinSpanTree = yes
+
+########## 3. reference point: stable, coherent ground ('auto' first; then your stable point)
+mintpy.reference.lalo          = auto
+mintpy.reference.minCoherence  = 0.75
+
+########## 4. corrections
+mintpy.unwrapError.method       = no      ## second run: try  bridging
+mintpy.troposphericDelay.method = no      ## small area + local reference point
+mintpy.deramp                   = no
+mintpy.topographicResidual      = yes     ## Copernicus DEM is older than the exposed mudflats
+mintpy.topographicResidual.polyOrder = 1
+
+########## 5. inversion + masks
+mintpy.networkInversion.weightFunc    = var
+mintpy.networkInversion.minTempCoh    = 0.6
+mintpy.networkInversion.maskDataset   = coherence
+mintpy.networkInversion.maskThreshold = 0.3
+
+########## 6. velocity + outputs (input is already geocoded, so no geocoding step)
+mintpy.timeFunc.polynomial = 1
+mintpy.geocode             = no
+mintpy.save.kmz            = no      ## UTM grid: export GeoTIFF instead (H5_figures.sh) and view in QGIS
+mintpy.save.hdfEos5        = no
+mintpy.plot                = no      ## H5_figures.sh makes the figures

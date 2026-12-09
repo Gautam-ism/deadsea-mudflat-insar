@@ -1,0 +1,7 @@
+# big or regenerable data: keep out of Git
+data_hyp3/
+mintpy_hyp3/
+protect/
+*.h5
+*.zip
+h8_terminal.log

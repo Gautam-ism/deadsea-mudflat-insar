@@ -1,0 +1,29 @@
+re-referenced to area 31.776:31.784,35.515:35.528: removed +4.4 (A087_v2_notropo) and +9.5 (D021_v2_notropo) mm/yr LOS, 2740 pixels
+
+North shore - slide polygon (shore faces south)
+  vertical (+ up)      band    0-200 m: local contrast  -19.4 mm/yr [90%: -21.1, -11.6] over 9 segments | polygon-wide  -20.2 | band  -17.3, inland    2.9
+  vertical (+ up)      band_v1 40-200 m: local contrast  -19.6 mm/yr [90%: -21.4, -11.9] over 9 segments | polygon-wide  -20.9 | band  -18.0, inland    2.9
+  east-west (+ east)   band    0-200 m: local contrast  -14.3 mm/yr [90%: -19.2, -3.6] over 9 segments | polygon-wide  -14.8 | band  -11.3, inland    3.5
+  east-west (+ east)   band_v1 40-200 m: local contrast  -13.7 mm/yr [90%: -18.6, -3.6] over 9 segments | polygon-wide  -14.8 | band  -11.4, inland    3.5
+  LOS A087_v2_notropo  band    0-200 m: local contrast   -0.1 mm/yr [90%: -8.3, 2.3] over 9 segments | polygon-wide   -3.5 | band   -2.9, inland    0.6
+  LOS A087_v2_notropo  band_v1 40-200 m: local contrast   -1.7 mm/yr [90%: -8.6, 1.9] over 9 segments | polygon-wide   -4.6 | band   -4.0, inland    0.6
+  LOS D021_v2_notropo  band    0-200 m: local contrast  -16.0 mm/yr [90%: -25.6, -11.7] over 9 segments | polygon-wide  -21.8 | band  -17.3, inland    4.5
+  LOS D021_v2_notropo  band_v1 40-200 m: local contrast  -17.0 mm/yr [90%: -28.2, -12.8] over 9 segments | polygon-wide  -23.3 | band  -18.8, inland    4.5
+  vertical in the first 0-40 m:   -6.6 mm/yr (n=72); mixed land/water pixels at the edge, read with care
+  A087_v2_notropo: velocity std band 5.8 / inland 6.1 mm/yr
+  D021_v2_notropo: velocity std band 4.6 / inland 4.4 mm/yr
+
+West shore, west of 35.51 E (shore faces east)
+  vertical (+ up)      band    0-200 m: local contrast  -21.1 mm/yr [90%: -29.8, -13.1] over 6 segments | polygon-wide  -24.8 | band  -20.6, inland    4.2
+  vertical (+ up)      band_v1 40-200 m: local contrast  -21.6 mm/yr [90%: -30.5, -13.3] over 6 segments | polygon-wide  -25.0 | band  -20.8, inland    4.2
+  east-west (+ east)   band    0-200 m: local contrast   21.0 mm/yr [90%: 8.9, 27.3] over 6 segments | polygon-wide   24.6 | band   29.8, inland    5.2
+  east-west (+ east)   band_v1 40-200 m: local contrast   20.7 mm/yr [90%: 9.0, 25.5] over 6 segments | polygon-wide   24.8 | band   29.9, inland    5.2
+  LOS A087_v2_notropo  band    0-200 m: local contrast  -25.3 mm/yr [90%: -35.4, -11.1] over 6 segments | polygon-wide  -33.3 | band  -33.1, inland    0.2
+  LOS A087_v2_notropo  band_v1 40-200 m: local contrast  -26.0 mm/yr [90%: -37.8, -10.9] over 6 segments | polygon-wide  -34.6 | band  -34.4, inland    0.2
+  LOS D021_v2_notropo  band    0-200 m: local contrast   -3.3 mm/yr [90%: -11.0, -1.1] over 6 segments | polygon-wide   -5.0 | band    2.2, inland    7.2
+  LOS D021_v2_notropo  band_v1 40-200 m: local contrast   -4.4 mm/yr [90%: -10.8, -1.1] over 6 segments | polygon-wide   -4.9 | band    2.3, inland    7.2
+  vertical in the first 0-40 m:  -16.1 mm/yr (n=46); mixed land/water pixels at the edge, read with care
+  A087_v2_notropo: velocity std band 6.0 / inland 5.7 mm/yr
+  D021_v2_notropo: velocity std band 4.5 / inland 4.5 mm/yr
+
+saved results/v2/profiles/shoreline_profiles_net_notropo.png, .csv and shoreline_segments_net_notropo.csv

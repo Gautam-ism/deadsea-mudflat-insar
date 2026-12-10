@@ -1,0 +1,15 @@
+# big or regenerable data: keep out of Git
+data_hyp3/
+mintpy_hyp3/
+protect/
+*.h5
+*.zip
+h8_terminal.log
+
+# outputs of a new run (the published ones are in reference_outputs/)
+results/
+ancillary/
+data/
+processing/
+__pycache__/
+.pytest_cache/

@@ -1,0 +1,25 @@
+# Conda environment for the HyP3 + MintPy route (same packages as hyp3/H0_create_env.sh).
+# Versions pinned to those recorded in the run of 8-9 December 2026.
+#   mamba env create -f environment.yml        (or: conda env create -f environment.yml)
+#   conda activate deadsea-hyp3
+# For an exact copy of the original environment, use environment.lock.yml if present
+# (exported from the workstation with: conda env export -n deadsea-hyp3 --no-builds).
+name: deadsea-hyp3
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - mintpy=1.6.4
+  - hyp3_sdk=7.7.8
+  - asf_search=14.1.1
+  - gdal=3.13.3
+  - pyproj
+  - utm
+  - shapely
+  - h5py
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - requests
+  - pytest

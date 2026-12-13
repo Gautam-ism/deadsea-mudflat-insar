@@ -126,8 +126,16 @@ python tools/compare_to_reference.py            # add --strict to exit 1 on any 
 
 Contrasts within about 1 mm/yr and coherence within about 0.02 mean the run reproduced. Larger differences usually come from a different HyP3 software version (ASF updates the service), different reference coordinates, or a different MintPy version; record these if you report a difference.
 
+## 13. Report figures
+
+```bash
+python scripts/16_paper_figures.py --dem data_hyp3/A087/<pair>/<pair>_dem_clipped.tif
+```
+
+Draws Figures 1–10, A1 and A2 of the report into `docs/figures/paper/` from `reference_outputs/` alone; `--dem` takes any pair's clipped DEM (all share the GLO-30 heights on the 311 × 453 grid) and only adds the hillshade behind the maps. The script first recomputes the 30 per-stretch contrasts and stops if they differ from `reference_outputs/v2/profiles/shoreline_segments_v2_area.csv`; the location inset uses `aoi/naturalearth_inset.geojson`, so no download is needed.
+
 ## What is not pinned
 
 - The HyP3 processing software can change between orders. Each product's metadata `.txt` records the version used.
-- `environment.yml` pins the main packages only. For an exact copy, use `environment.lock.yml` if it is present.
+- `environment.yml` pins the main packages only. For an exact copy, use `environment.lock.yml` (Linux, conda-forge).
 - The reference stable boxes in step 9 are those in the scripts' usage lines; the v2 contrasts use the area `31.776:31.784,35.515:35.528`, set inside H8.

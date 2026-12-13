@@ -7,7 +7,7 @@ Can free C-band Sentinel-1 data keep enough coherence on the wet, changing mudfl
 **Processing:** ASF HyP3 burst interferograms (ISCE2; `INSAR_ISCE_BURST` for A087, `INSAR_ISCE_MULTI_BURST` for D021; 5×1 looks ≈ 20 m) → MintPy 1.6.4 small-baseline time series → scripted analysis (coherence, viewing geometry, shoreline contrasts, robustness and reference tests).
 **Data:** Sentinel-1 ascending track 087 (30 dates, 204 pairs) and descending track 021 (29 dates, 98 pairs), 2 Nov 2025 – 29 Apr 2026.
 
-![Workflow](docs/figures/g02_workflow.png)
+![Workflow](docs/figures/paper/fig02_workflow.png)
 
 ## Main results
 
@@ -29,18 +29,20 @@ All rates are **contrasts** (band minus inland). Absolute rates are not given: e
 ## Repository layout
 
 ```
-aoi/                  slide polygon (GeoJSON, WKT) and processing extents
+aoi/                  slide polygon (GeoJSON, WKT), processing extents, Natural Earth extract for the location inset
 pairs/                the exact interferogram networks that were processed (date pairs per track)
 hyp3/                 H0-H9: environment, HyP3 order and download, gridding, MintPy runs, figures, v1 protection
 scripts/              06-15: rain, coherence, geometry, reference search, summaries, decomposition,
                       shoreline contrasts, reference and network tests; deadsea_io.py (shared helpers)
+                      16: the report figures (docs/figures/paper/)
                       00-05, 09: local ISCE2 topsStack route (written, not run; see docs/LOCAL_ISCE2_ROUTE.md)
 mintpy/               MintPy template for the local ISCE2 route
 reference_outputs/    tables, small GeoTIFFs and logs from the run of 8-9 Dec 2026 (v1 and v2)
 tools/                compare_to_reference.py: check a new run against reference_outputs/
 tests/                tests that run without SAR data (helpers, geometry, pinned pairs, headline numbers)
 docs/                 REPRODUCE, METHODS, RESULTS, RELATED_REPOS, LOCAL_ISCE2_ROUTE, figures, history
-environment.yml       conda environment (versions as run)
+environment.yml       conda environment (main packages, versions as run)
+environment.lock.yml  exact export of the environment that ran
 ```
 
 ## Reproduce
@@ -54,6 +56,7 @@ python hyp3/H1_plan_and_submit.py --start 2025-11-01 --end 2026-04-30 --track D0
 # download, grid, round 1 (H2-H6, scripts 06-13), then protect it and run round 2:
 bash hyp3/H9_protect_v1.sh snapshot && bash hyp3/H9_protect_v1.sh lock && bash hyp3/H8_run_all.sh
 python tools/compare_to_reference.py        # compare your numbers with the published ones
+python scripts/16_paper_figures.py --dem data_hyp3/A087/<pair>/<pair>_dem_clipped.tif   # report figures
 ```
 
 Needs: Linux, conda/mamba, a free NASA Earthdata account, about 1,200 HyP3 credits (the free monthly allowance is 8,000), and a few GB of disk. Once the HyP3 products are downloaded, round 2 (seven MintPy variants and all tests) took about 6 minutes on the original workstation.
@@ -83,7 +86,7 @@ A feasibility study of one winter (about 4.5 months of velocity), not a full def
 ## Data, licence and credits
 
 - Code: MIT licence ([LICENSE](LICENSE)).
-- Outputs in `reference_outputs/` and `docs/figures/` contain modified Copernicus Sentinel data (2025–2026), processed by ASF HyP3, and the Copernicus GLO-30 DEM. Rainfall: ERA5 via Open-Meteo.
+- Outputs in `reference_outputs/` and `docs/figures/` contain modified Copernicus Sentinel data (2025–2026), processed by ASF HyP3, and the Copernicus GLO-30 DEM (map backgrounds are a hillshade of it). Rainfall: ERA5 via Open-Meteo. Location inset: Natural Earth (public domain).
 - Software: ISCE2, SNAPHU, MintPy (Yunjun et al. 2019, https://doi.org/10.1016/j.cageo.2019.104331), hyp3_sdk, asf_search, GDAL.
 - The study area and question were set by Dr. Ran Novitsky Nof (Geological Survey of Israel).
 - Scripts, analysis and documentation were developed with the help of an AI assistant (Claude, Anthropic); all processing was run and checked by the author.

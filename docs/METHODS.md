@@ -48,7 +48,7 @@
 
 ## Viewing geometry
 
-![Viewing geometry and LOS shares](figures/g05_geometry.png)
+![Viewing geometry and LOS shares](figures/paper/fig04_geometry.png)
 
 For a right-looking satellite with heading h and incidence θ, the LOS rate toward the satellite is
 `v_LOS = U cos θ − E sin θ cos h + N sin θ sin h`.
@@ -58,7 +58,7 @@ Setting N = 0 gives `U = (0.655 v_A + 0.641 v_D) / 0.976` and `E = (−0.747 v_A
 
 ## The contrast
 
-![How a contrast is measured](figures/g09_contrast_definition.png)
+![Study area: shore band, inland zone and 500 m stretches](figures/paper/fig01_study_area.png)
 
 In each 500 m stretch of shore: median velocity of the band 0–200 m from the water minus the median of the zone 300–600 m inland. Reported: the median over stretches with a 90% range from 2,000 bootstrap resamples of the stretches. The range shows along-shore spread, not the full uncertainty (stretches share atmosphere and reference).
 

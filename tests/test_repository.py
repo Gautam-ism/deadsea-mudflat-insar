@@ -147,3 +147,32 @@ def test_compare_tool_passes_identical_and_flags_changes(tmp_path):
     d = pd.read_csv(f); d.loc[0, "local_contrast"] += 2.5; d.to_csv(f, index=False)
     changed = subprocess.run(cmd, capture_output=True, text=True)
     assert changed.returncode == 1 and "over tolerance" in changed.stdout
+
+
+# ---------- inputs of scripts/16_paper_figures.py ----------
+def test_inset_extract_covers_the_inset():
+    import json
+    gj = json.load(open(os.path.join(ROOT, "aoi", "naturalearth_inset.geojson")))
+    kinds = {f["properties"]["kind"]: f["geometry"] for f in gj["features"]}
+    assert set(kinds) == {"land", "lake"}
+    pts = np.array([c for poly in kinds["lake"]["coordinates"] for ring in poly for c in ring])
+    assert pts[:, 0].min() >= 33.8 and pts[:, 0].max() <= 37.2 and pts[:, 1].min() >= 29.3 and pts[:, 1].max() <= 33.5
+    # the Dead Sea is among the lakes
+    assert ((pts[:, 0] > 35.4) & (pts[:, 0] < 35.6) & (pts[:, 1] > 31.3) & (pts[:, 1] < 31.8)).any()
+
+
+def test_reference_shift_table_in_log():
+    """Figure 9c reads this table from the run log: a reference moves the band rate, never the contrast."""
+    import re
+    lines = open(os.path.join(REF, "v2", "logs", "H8_terminal_output.txt")).read().splitlines()
+    start = next(i for i, s in enumerate(lines) if s.strip().startswith("3) Size of the shift"))
+    rows = []
+    for s in lines[start + 2:]:
+        m = re.match(r"\s+(\S+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s*$", s)
+        if not m:
+            break
+        rows.append((m.group(1), *map(float, m.groups()[1:])))
+    t = pd.DataFrame(rows, columns=["ref", "asc_band", "asc_contrast", "desc_band", "desc_contrast"])
+    assert list(t.ref) == ["current", "S1", "S4", "S6", "S8", "S7"]
+    assert (t.asc_contrast == -14.0).all() and (t.desc_contrast == -14.4).all()
+    assert t.asc_band.iloc[1:].between(-32, -23).all() and t.desc_band.iloc[1:].between(-37, -17).all()
